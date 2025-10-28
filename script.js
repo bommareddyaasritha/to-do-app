@@ -2,7 +2,6 @@ const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
 const taskList = document.getElementById("task-list");
 
-// Load tasks from localStorage on page load
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 renderTasks();
 
@@ -17,12 +16,12 @@ taskForm.addEventListener("submit", function (e) {
   }
 });
 
-// Save tasks to localStorage
+
 function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// Render tasks on screen
+
 function renderTasks() {
   taskList.innerHTML = "";
   tasks.forEach((task, index) => {
@@ -44,14 +43,14 @@ function renderTasks() {
   });
 }
 
-// Toggle done/not done
+
 function toggleTask(index) {
   tasks[index].done = !tasks[index].done;
   saveTasks();
   renderTasks();
 }
 
-// Delete a task
+
 function deleteTask(index) {
   tasks.splice(index, 1);
   saveTasks();
